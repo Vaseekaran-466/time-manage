@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placement Daily Schedule</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #2563eb;
+    --accent: #3b82f6;
+    --light: #f0f4f7;
+    --dark: #1f2937;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --gray: #6b7280;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8fafc;
+    padding: 20px;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+  
+  .subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+  }
+  
+  .stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  
+  .stat-card {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    text-align: center;
+  }
+  
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 10px 0;
+  }
+  
+  .progress-bar {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 15px 0;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 5px;
+    transition: width 0.5s ease;
+  }
+  
+  .section-title {
+    background: var(--secondary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 25px 0 15px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  
+  th, td {
+    border: 1px solid #e5e7eb;
+    padding: 15px;
+    text-align: left;
+  }
+  
+  th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+  }
+  
+  tr:hover {
+    background: #f1f5f9;
+  }
+  
+  input[type="checkbox"] {
+    transform: scale(1.5);
+    cursor: pointer;
+  }
+  
+  .task-completed {
+    text-decoration: line-through;
+    color: var(--gray);
+  }
+  
+  .motivation {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin: 25px 0;
+    text-align: center;
+    border-left: 5px solid var(--accent);
+  }
+  
+  .quote {
+    font-style: italic;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+  
+  .author {
+    font-weight: 600;
+    color: var(--primary);
+  }
+  
+  .monthly-review {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin: 25px 0;
+  }
+  
+  .review-title {
+    color: var(--primary);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    resize: vertical;
+    min-height: 100px;
+    margin-bottom: 15px;
+    font-family: inherit;
+  }
+  
+  .btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+  }
+  
+  .btn:hover {
+    background: var(--secondary);
+  }
+  
+  .extra-tips {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin: 25px 0;
+  }
+  
+  .tip-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  
+  .tip-icon {
+    color: var(--success);
+    font-size: 1.2rem;
+  }
+  
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: var(--gray);
+    font-size: 0.9rem;
+  }
+  
+  @media (max-width: 768px) {
+    .stats-container {
+      flex-direction: column;
+    }
+    
+    th, td {
+      padding: 10px;
+    }
+    
+    h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1><i class="fas fa-calendar-check"></i> Daily Placement Schedule Tracker</h1>
+    <p class="subtitle">Track your progress, achieve your goals, and secure your dream job!</p>
+  </header>
+
+  <div class="stats-container">
+    <div class="stat-card">
+      <h3>Today's Progress</h3>
+      <div class="progress-bar">
+        <div class="progress-fill" id="daily-progress" style="width: 0%"></div>
+      </div>
+      <div class="stat-number"><span id="completed-count">0</span>/<span id="total-tasks">0</span></div>
+      <p>Tasks Completed</p>
+    </div>
+    
+    <div class="stat-card">
+      <h3>Weekly Progress</h3>
+      <div class="progress-bar">
+        <div class="progress-fill" id="weekly-progress" style="width: 0%"></div>
+      </div>
+      <div class="stat-number">0%</div>
+      <p>This Week</p>
+    </div>
+    
+    <div class="stat-card">
+      <h3>Monthly Progress</h3>
+      <div class="progress-bar">
+        <div class="progress-fill" id="monthly-progress" style="width: 0%"></div>
+      </div>
+      <div class="stat-number">0%</div>
+      <p>This Month</p>
+    </div>
+  </div>
+
+  <div class="motivation">
+    <p class="quote" id="daily-quote">"Success is the sum of small efforts, repeated day in and day out."</p>
+    <p class="author">- Robert Collier</p>
+  </div>
+
+  <div class="section-title">
+    <span><i class="fas fa-sun"></i> Morning (8:30 – 12:30)</span>
+    <span id="morning-progress">0%</span>
+  </div>
+  <table>
+    <tr>
+      <th width="80%">Task</th>
+      <th width="20%">Done</th>
+    </tr>
+    <tr>
+      <td>Institute Class (Aptitude + Tech + Communication)</td>
+      <td><input type="checkbox" class="task-checkbox" data-time="morning"></td>
+    </tr>
+  </table>
+
+  <div class="section-title">
+    <span><i class="fas fa-clock"></i> Afternoon & Evening (2:00 – 8:00)</span>
+    <span id="afternoon-progress">0%</span>
+  </div>
+  <table>
+    <tr>
+      <th width="20%">Time</th>
+      <th width="60%">Task</th>
+      <th width="20%">Done</th>
+    </tr>
+    <tr>
+      <td>2:00 – 2:30 PM</td>
+      <td>Quick Revision (Morning class notes recall + Yesterday doubts clear)</td>
+      <td><input type="checkbox" class="task-checkbox" data-time="afternoon"></td>
+    </tr>
+    <tr>
+      <td>2:30 – 4:00 PM</td>
+      <td>Coding + DSA Practice (LeetCode/HackerRank/CodeStudio, Arrays, Strings, Recursion, OOP)</td>
+      <td><input type="checkbox" class="task-checkbox" data-time="afternoon"></td>
+    </tr>
+    <tr>
+      <td>4:00 – 4:15 PM</td>
+      <td>Break 🥤</td>
+      <td><input type="checkbox" class="task-checkbox" data-time="afternoon"></td>
+    </tr>
+    <tr>
+      <td>4:15 – 5:15 PM</td>
+      <td>MERN Stack (Frontend/Backend as per day)</td>
+      <td><input type="checkbox" class="task-checkbox" data-time="afternoon"></td>
+    </tr>
+    <tr>
+      <td>5:15 – 5:45 PM</td>
+      <td>Communication (Self intro + Mock HR questions + Record voice)</td>
+      <td><input type="checkbox" class="task-checkbox" data-time="afternoon"></td>
+    </tr>
+    <tr>
+      <td>5:45 – 6:45 PM</td>
+      <td>Aptitude Practice (Quant + Logical Reasoning, 15–20 sums)</td>
+      <td><input type="checkbox" class="task-checkbox" data-time="afternoon"></td>
+    </tr>
+    <tr>
+      <td>6:45 – 7:00 PM</td>
+      <td>Break</td>
+      <td><input type="checkbox" class="task-checkbox" data-time="afternoon"></td>
+    </tr>
+    <tr>
+      <td>7:00 – 8:00 PM</td>
+      <td>Projects / Resume Building (Mini MERN Projects + GitHub Update)</td>
+      <td><input type="checkbox" class="task-checkbox" data-time="afternoon"></td>
+    </tr>
+  </table>
+
+  <div class="monthly-review">
+    <h3 class="review-title"><i class="fas fa-chart-line"></i> Monthly Progress Review</h3>
+    <p>Reflect on your monthly achievements, challenges, and set goals for the next month:</p>
+    <textarea id="monthly-review-text" placeholder="What went well this month? What could be improved? What are your goals for next month?"></textarea>
+    <button class="btn" id="save-review">Save Monthly Review</button>
+  </div>
+
+  <div class="section-title">
+    <span><i class="fas fa-list-check"></i> Weekly Focus</span>
+  </div>
+  <table>
+    <tr>
+      <th>Day</th>
+      <th>Focus Area</th>
+      <th>Done</th>
+    </tr>
+    <tr>
+      <td>Monday–Friday</td>
+      <td>Strict follow daily plan</td>
+      <td><input type="checkbox" class="weekly-checkbox"></td>
+    </tr>
+    <tr>
+      <td>Saturday</td>
+      <td>Full coding + project (4–5 hrs)</td>
+      <td><input type="checkbox" class="weekly-checkbox"></td>
+    </tr>
+    <tr>
+      <td>Sunday</td>
+      <td>Mock Interview (Coding + Aptitude + HR Qs) + Weekly Review</td>
+      <td><input type="checkbox" class="weekly-checkbox"></td>
+    </tr>
+  </table>
+
+  <div class="extra-tips">
+    <h3 class="review-title"><i class="fas fa-lightbulb"></i> Extra Placement Tips</h3>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>GitHub active – daily small commits</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>LinkedIn active – share learnings/projects</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>Mock Interviews – practice with friends / mirror</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>Resume update – highlight projects + skills</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>2-Minute Rule → Even if demotivated, start 2 mins, flow will continue</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>Sunday Reflection → Note Done / Missed / Next Week Focus</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>Mock HR Q&A → Daily 1–2 questions, 3 versions, record + listen</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>30-30-30 Revision → Coding / Aptitude / Communication weekly revision</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>Monthly Progress Review → Analyze your monthly performance and adjust strategies</span>
+    </div>
+    <div class="tip-item">
+      <span class="tip-icon"><i class="fas fa-check-circle"></i></span>
+      <span>Networking → Connect with at least 5 professionals in your field each month</span>
+    </div>
+  </div>
+
+  <footer>
+    <p>Keep consistent, stay focused, and you'll achieve your placement goals! 🚀</p>
+    <p>© 2023 Placement Preparation Tracker</p>
+  </footer>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize task counters
+    const totalTasks = document.querySelectorAll('.task-checkbox').length;
+    const totalWeekly = document.querySelectorAll('.weekly-checkbox').length;
+    document.getElementById('total-tasks').textContent = totalTasks;
+    
+    // Load saved checkboxes
+    document.querySelectorAll('.task-checkbox, .weekly-checkbox').forEach(checkbox => {
+      const taskId = checkbox.closest('tr').querySelector('td').textContent;
+      if (localStorage.getItem(taskId)) {
+        checkbox.checked = true;
+        // Add strikethrough to completed tasks
+        if (checkbox.classList.contains('task-checkbox')) {
+          checkbox.closest('tr').querySelector('td:nth-child(2)').classList.add('task-completed');
+        } else {
+          checkbox.closest('tr').querySelector('td:nth-child(2)').classList.add('task-completed');
+        }
+      }
+      
+      // Add event listener to each checkbox
+      checkbox.addEventListener('change', function() {
+        const taskId = this.closest('tr').querySelector('td').textContent;
+        if (this.checked) {
+          localStorage.setItem(taskId, 'true');
+          if (this.classList.contains('task-checkbox')) {
+            this.closest('tr').querySelector('td:nth-child(2)').classList.add('task-completed');
+          } else {
+            this.closest('tr').querySelector('td:nth-child(2)').classList.add('task-completed');
+          }
+        } else {
+          localStorage.removeItem(taskId);
+          if (this.classList.contains('task-checkbox')) {
+            this.closest('tr').querySelector('td:nth-child(2)').classList.remove('task-completed');
+          } else {
+            this.closest('tr').querySelector('td:nth-child(2)').classList.remove('task-completed');
+          }
+        }
+        updateProgress();
+      });
+    });
+    
+    // Load monthly review if exists
+    const savedReview = localStorage.getItem('monthlyReview');
+    if (savedReview) {
+      document.getElementById('monthly-review-text').value = savedReview;
+    }
+    
+    // Save monthly review
+    document.getElementById('save-review').addEventListener('click', function() {
+      const reviewText = document.getElementById('monthly-review-text').value;
+      localStorage.setItem('monthlyReview', reviewText);
+      alert('Monthly review saved successfully!');
+    });
+    
+    // Update progress indicators
+    function updateProgress() {
+      // Daily progress
+      const completedTasks = document.querySelectorAll('.task-checkbox:checked').length;
+      const dailyPercentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+      document.getElementById('completed-count').textContent = completedTasks;
+      document.getElementById('daily-progress').style.width = `${dailyPercentage}%`;
+      
+      // Morning progress
+      const morningTasks = document.querySelectorAll('.task-checkbox[data-time="morning"]');
+      const completedMorning = document.querySelectorAll('.task-checkbox[data-time="morning"]:checked').length;
+      const morningPercentage = morningTasks.length > 0 ? Math.round((completedMorning / morningTasks.length) * 100) : 0;
+      document.getElementById('morning-progress').textContent = `${morningPercentage}%`;
+      
+      // Afternoon progress
+      const afternoonTasks = document.querySelectorAll('.task-checkbox[data-time="afternoon"]');
+      const completedAfternoon = document.querySelectorAll('.task-checkbox[data-time="afternoon"]:checked').length;
+      const afternoonPercentage = afternoonTasks.length > 0 ? Math.round((completedAfternoon / afternoonTasks.length) * 100) : 0;
+      document.getElementById('afternoon-progress').textContent = `${afternoonPercentage}%`;
+      
+      // Weekly progress (simplified)
+      const completedWeekly = document.querySelectorAll('.weekly-checkbox:checked').length;
+      const weeklyPercentage = totalWeekly > 0 ? Math.round((completedWeekly / totalWeekly) * 100) : 0;
+      document.getElementById('weekly-progress').style.width = `${weeklyPercentage}%`;
+      document.querySelector('#weekly-progress').closest('.stat-card').querySelector('.stat-number').textContent = `${weeklyPercentage}%`;
+      
+      // Monthly progress (simplified - would ideally track over month)
+      const monthlyPercentage = Math.min(100, Math.round(dailyPercentage * 0.7 + weeklyPercentage * 0.3));
+      document.getElementById('monthly-progress').style.width = `${monthlyPercentage}%`;
+      document.querySelector('#monthly-progress').closest('.stat-card').querySelector('.stat-number').textContent = `${monthlyPercentage}%`;
+    }
+    
+    // Initial progress update
+    updateProgress();
+    
+    // Motivational quotes
+    const quotes = [
+      {text: "Success is the sum of small efforts, repeated day in and day out.", author: "Robert Collier"},
+      {text: "The future depends on what you do today.", author: "Mahatma Gandhi"},
+      {text: "Don't stop when you're tired. Stop when you're done.", author: "Unknown"},
+      {text: "Your time is limited, don't waste it living someone else's life.", author: "Steve Jobs"},
+      {text: "The harder you work for something, the greater you'll feel when you achieve it.", author: "Unknown"},
+      {text: "Dream it. Believe it. Build it.", author: "Unknown"},
+      {text: "Every day is a new opportunity to become a better version of yourself.", author: "Unknown"}
+    ];
+    
+    // Show random quote each day
+    const today = new Date().getDate();
+    const dailyQuote = quotes[today % quotes.length];
+    document.getElementById('daily-quote').textContent = `"${dailyQuote.text}"`;
+    document.querySelector('.author').textContent = `- ${dailyQuote.author}`;
+  });
+</script>
+</body>
+</html>
